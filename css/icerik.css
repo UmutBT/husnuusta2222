@@ -1,0 +1,195 @@
+/* 4) İÇERİK + YAN SÜTUN · Flexbox ile yan yana, dar ekranda alt alta */
+.icerik-alani {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 64px var(--kenar);
+}
+
+.icerik {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.icerik p { max-width: 68ch; }
+.icerik .giris { font-size: 1.2rem; }
+
+.ara-baslik {
+  margin-top: 16px;
+  font-size: 1.5rem;
+}
+
+.alinti {
+  margin: 0;
+  padding: 20px 28px;
+  border-left: 4px solid var(--vurgu);
+  border-radius: 0 var(--kose) var(--kose) 0;
+  background: color-mix(in srgb, var(--vurgu) 10%, transparent);
+}
+.alinti p {
+  font-family: var(--font-baslik);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+.alinti footer {
+  margin-top: 8px;
+  font-weight: bold;
+  color: var(--vurgu);
+}
+.alinti footer::before { content: "— "; }
+
+/* Zaman çizgisi: masaüstünde yan yana, telefonda dikey */
+.zaman {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.zaman li {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 16px 18px;
+  background: var(--ikincil);
+  border-top: 4px solid var(--vurgu);
+  border-radius: 0 0 var(--kose) var(--kose);
+}
+.zaman .yil {
+  font-family: var(--font-baslik);
+  font-size: 1.45rem;
+  font-weight: bold;
+  color: var(--vurgu);
+}
+
+/* Aile albümü: eski fotoğraflar için yer */
+.album {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 8px 4px;
+}
+.foto {
+  flex: 1 1 180px;
+  max-width: 260px;
+  margin: 0;
+  padding: 10px 10px 14px;
+  background: var(--yazi);
+  color: var(--koyu);
+  border-radius: 4px;
+  box-shadow: var(--golge);
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+.foto:nth-child(2) { transform: rotate(1.5deg); }
+.foto:nth-child(3) { transform: rotate(-1deg); }
+.foto:hover { transform: rotate(0) scale(1.03); }
+.foto img,
+.foto-yer {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: sepia(0.35);
+}
+.foto-yer {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--vurgu) 35%, var(--yazi));
+}
+.foto-yer svg {
+  width: 48px;
+  height: 48px;
+  fill: color-mix(in srgb, var(--koyu) 55%, transparent);
+}
+.foto figcaption {
+  margin-top: 10px;
+  font-family: var(--font-baslik);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Yan sütun */
+.yan-sutun {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.yan-kutu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 26px;
+  background: var(--ikincil);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+}
+.yan-kutu h2 { font-size: 1.4rem; }
+.yan-kutu-vurgulu {
+  border: 2px solid var(--vurgu);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--vurgu) 18%, var(--ikincil)), var(--ikincil));
+}
+.yan-kutu-vurgulu .dugme { width: 100%; }
+.yan-telefon {
+  font-family: var(--font-baslik);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--vurgu);
+  text-decoration: none;
+}
+.yan-telefon:hover { text-decoration: underline; }
+
+.tik-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tik-liste li {
+  display: flex;
+  gap: 10px;
+}
+.tik-liste li::before {
+  content: "✓";
+  font-weight: bold;
+  color: var(--vurgu);
+}
+
+@media (max-width: 600px) {
+  .icerik-alani { padding-block: 48px; }
+  .zaman { flex-direction: column; gap: 0; }
+  .zaman li {
+    flex: none;
+    position: relative;
+    padding: 4px 0 24px 32px;
+    background: none;
+    border-top: none;
+    border-left: 3px solid var(--vurgu);
+    border-radius: 0;
+  }
+  .zaman li:last-child { padding-bottom: 0; }
+  .zaman li::before {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 10px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--vurgu);
+    border: 4px solid var(--ana);
+  }
+  .album { justify-content: center; }
+  .foto { max-width: 300px; }
+}

@@ -1,0 +1,34 @@
+/* 3) KARTLAR · Figma tasarımıyla eşlenen bölüm (Hafta 11)
+   Grid: telefonda 1 sütun, masaüstünde 3-4 sütun (Hafta 9) */
+.kutular-bolumu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 56px var(--kenar);
+  background: color-mix(in srgb, var(--koyu) 45%, transparent);
+  border-block: 1px solid var(--cizgi);
+}
+
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--ikincil);
+  border-left: 6px solid var(--vurgu);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kart:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--golge);
+}
+.kart .gram { font-size: 1.3rem; font-weight: bold; }
+.kart .fiyat { font-size: 2rem; font-weight: bold; line-height: 1.3; color: var(--vurgu); }

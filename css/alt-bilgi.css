@@ -1,0 +1,58 @@
+/* 5) ALT BİLGİ */
+.alt-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px var(--kenar) 28px;
+  background: var(--koyu);
+  border-top: 3px solid var(--vurgu);
+}
+
+.alt-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
+.alt-kolon {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alt-kolon h2 {
+  font-size: 1.15rem;
+  color: var(--vurgu);
+}
+.alt-marka {
+  font-family: var(--font-baslik);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.alt-kolon p:not(.alt-marka) { color: var(--yazi-soluk); }
+.alt-telefon {
+  font-family: var(--font-baslik);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.alt-telefon:hover { text-decoration: underline; }
+.alt-kolon ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.alt-kolon ul a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.alt-alt {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cizgi);
+  color: var(--yazi-soluk);
+}

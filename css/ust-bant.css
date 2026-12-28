@@ -1,0 +1,98 @@
+/* 1) ÜST BANT */
+.ust-bant {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 14px var(--kenar);
+  background: color-mix(in srgb, var(--koyu) 92%, transparent);
+  border-bottom: 3px solid var(--vurgu);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.logo-rozet {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--vurgu);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--vurgu);
+  background: var(--ikincil);
+}
+.logo-yazi {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1.15;
+}
+.logo-alt {
+  font-family: var(--font-govde);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--yazi-soluk);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.menu a:hover {
+  background: var(--ikincil);
+  text-decoration: underline;
+  text-decoration-color: var(--vurgu);
+  text-underline-offset: 6px;
+}
+
+.ust-telefon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 20px;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--vurgu);
+  border: 2px solid var(--vurgu);
+  border-radius: 10px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.ust-telefon:hover {
+  background: var(--vurgu);
+  color: var(--koyu);
+}
+
+/* Geniş ekranda üst bant sabit kalsın */
+@media (min-width: 900px) {
+  .ust-bant {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .ust-bant { justify-content: center; }
+  .menu { justify-content: center; }
+  .ust-telefon { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,193 @@
+/* =========================================================
+   STİL REHBERİ · Kestane Şekerci Hüsnü Usta (Hafta 10)
+   ---------------------------------------------------------
+   ZORLUK SATIRI: Sahibi yaşlı (78), müşterilerin çoğu 45 yaş
+   üstü. Bu yüzden:
+     • en az 18px yazı, 1.6 satır aralığı
+     • kocaman düğmeler (en az 60px yükseklik)
+     • yüksek kontrast (metinler en az 4.5:1)
+     • bilgi yalnızca renkle verilmez (ikon + yazı)
+   ========================================================= */
+:root {
+  /* 5 renklik palet */
+  --ana: #0f2a1d;      /* ana zemin: koyu orman yeşili */
+  --ikincil: #17382a;  /* kart ve kutu zemini */
+  --koyu: #08170f;     /* üst bant, alt bilgi, düğme yazısı */
+  --yazi: #f5ecd6;     /* ana metin: krem */
+  --vurgu: #d8914a;    /* bakır kazan rengi */
+
+  /* 2 yazı tipi */
+  --font-baslik: Georgia, "Times New Roman", serif;
+  --font-govde: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Yardımcılar (yeni renk değil, paletten türetilir) */
+  --yazi-soluk: color-mix(in srgb, var(--yazi) 85%, var(--ana));
+  --cizgi: color-mix(in srgb, var(--yazi) 18%, transparent);
+  --vurgu-acik: color-mix(in srgb, var(--vurgu) 75%, var(--yazi));
+  --kose: 12px;
+  --golge: 0 12px 32px rgb(0 0 0 / 0.35);
+  --genislik: 1200px;
+  --kenar: max(20px, calc((100% - var(--genislik)) / 2));
+}
+
+/* 1rem = 18px: tüm ölçüler en az 18px'ten başlar */
+html {
+  font-size: 112.5%;
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-govde);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--yazi);
+  background:
+    radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--vurgu) 16%, transparent), transparent 70%),
+    var(--ana);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, .logo {
+  margin: 0;
+  font-family: var(--font-baslik);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* Bağlantılar sabit üst bandın altında kalmasın */
+[id] { scroll-margin-top: 110px; }
+
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.atla-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--vurgu);
+  color: var(--koyu);
+  padding: 12px 20px;
+  font-weight: bold;
+  z-index: 100;
+  border-radius: 8px;
+}
+.atla-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--yazi);
+  outline-offset: 3px;
+}
+main:focus { outline: none; }
+
+/* İSKELET: beş kutu alt alta, Flexbox ile */
+.sayfa {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.sayfa > footer { margin-top: auto; }
+
+/* Ortak bölüm başlığı */
+.ust-etiket {
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+}
+
+.bolum-baslik {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 60ch;
+}
+.bolum-baslik h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+}
+.bolum-baslik h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--vurgu);
+}
+.bolum-baslik p:not(.ust-etiket) { color: var(--yazi-soluk); }
+
+/* Düğmeler: "kocaman olsun" */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 12px 32px;
+  font-family: var(--font-govde);
+  font-size: 1.15rem;
+  font-weight: bold;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  background: var(--vurgu);
+  color: var(--koyu);
+  border: 2px solid var(--vurgu);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--vurgu) 30%, transparent);
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.dugme:hover {
+  background: var(--vurgu-acik);
+  border-color: var(--vurgu-acik);
+  transform: translateY(-2px);
+}
+.dugme:focus-visible {
+  outline: 3px solid var(--yazi);
+  outline-offset: 3px;
+}
+
+.dugme-ikincil {
+  background: transparent;
+  color: var(--yazi);
+  border-color: var(--yazi);
+  box-shadow: none;
+}
+.dugme-ikincil:hover {
+  background: var(--yazi);
+  border-color: var(--yazi);
+  color: var(--koyu);
+}
+
+.ikon {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+  flex: none;
+}
+
+@media (max-width: 600px) {
+  .dugme { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
